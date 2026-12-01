@@ -1,64 +1,65 @@
-# FCC Analytics Lab
+# FCC Analytics Lab — Python
 
-An interactive financial-crime screening analytics workspace for exploring the relationship between alert workload, false positives, and detection coverage. Built with HTML, CSS, and JavaScript, using synthetic data only.
+An interactive **Python, Streamlit and Pandas** application for screening-analysis practice. Application logic, data generation, calculations, exports, and tests are written in Python.
 
-**[Open the interactive lab](https://affissouachirou-byte.github.io/fcc-analytics-lab/)** · [Methodology](docs/METHODOLOGY.md) · [Validation](docs/VALIDATION.md)
+## Run the lab
 
-## Explore the lab
+Use Python 3.12. In PowerShell, from this repository:
 
-### Case analysis
-
-- Inspect a fixed, versioned benchmark of **50,000 synthetic transactions**.
-- Compare baseline and candidate thresholds on the same records and ground-truth labels.
-- Click a KPI to inspect the individual cases behind it.
-- Trace true positives that become missed positives, false positives removed, positives recovered, and false positives added.
-- Filter by channel, risk, candidate outcome, decision transition, case ID, and score band.
-- Export the complete dataset, every filtered record, the dataset manifest, and a reproducible comparison summary.
-
-Start with baseline **70** and candidate **85**, then click **Newly missed positives**. The benchmark produces **750 fewer false positives** and **34 additional missed positives**. These are counts for this synthetic cohort, not monthly projections.
-
-### Population simulation
-
-Adjust monthly transaction and reference alert volumes, reference false-positive share, matching threshold, channel mix, risk assumptions, analyst capacity, and review cost. Freeze a baseline, save up to four scenarios, compare KPIs, and export scenario results.
-
-This mode uses assumed score distributions and is separate from the fixed-case benchmark. Its numbers therefore differ from case analysis.
-
-## Run locally
-
-No package installation or application build is required.
-
-```sh
-python -m http.server 8000 --directory dist
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+streamlit run streamlit_app.py
 ```
 
-Open `http://localhost:8000` in your browser. Python is used only as a local static file server; it is not required by the hosted application.
+Streamlit opens the local application in your browser. No Node.js, npm, JavaScript coding, API key, or database is required.
 
-To run the test suite, install Node.js 24 or later and run:
+## What to explore
 
-```sh
-npm test
-```
+**Case analysis:** compare two thresholds on the same 50,000 synthetic records. Inspect the records behind alerts, false positives, missed positives, and changed decisions. Filter by channel, risk, outcome, transition, score band, and case ID. Export every record or all matches, the dataset manifest, and the comparison.
 
-## Repository layout
+Start at baseline **70** and candidate **85**, then click **Inspect newly missed positives**. The fixed benchmark produces **750 false positives removed** and **34 additional missed positives**.
 
-| Path | Purpose |
+**Population simulation:** adjust transaction and reference alert volumes, false-positive share, matching threshold, five channels and their weights, risk assumptions, analyst capacity, and review cost. Capture a baseline, save up to four scenarios, load or remove snapshots, reset inputs, and export comparisons.
+
+Settings and saved scenarios are separate for each Streamlit session. Use **Save or restore lab settings** in the sidebar to download a JSON backup or restore it later. Earlier browser-local snapshots from other hosting addresses do not transfer automatically.
+
+## Where to read or modify the Python
+
+| File | Purpose |
 | --- | --- |
-| `dist/index.html`, `dist/styles.css` | Original dashboard and shared layout |
-| `dist/model.js`, `dist/app.js` | Population simulation model and interactions |
-| `dist/cases-model.js` | Deterministic benchmark, row classification, filters, comparisons, and CSV export |
-| `dist/cases-app.js`, `dist/cases.css` | Case analysis interface |
-| `tests/` | Model invariants and DOM/event interaction checks |
-| `docs/` | Methodology and validation scope |
-| `.github/workflows/pages.yml` | Test on push and publish to GitHub Pages after tests pass |
+| `streamlit_app.py` | Streamlit interface, controls, charts, session state and downloads |
+| `fcc_lab/cases.py` | Synthetic records, Pandas filtering, classifications, threshold comparisons and CSV exports |
+| `fcc_lab/simulation.py` | Aggregate scenario calculations, score curves, capacity and cost |
+| `fcc_lab/settings.py` | Settings validation, snapshot backups and scenario exports |
+| `tests/` | Model parity checks, invariants and real Streamlit AppTest interactions |
+| `.streamlit/config.toml` | Native Streamlit theme and server settings |
 
-## Deployment
+## Test
 
-GitHub Pages serves `dist/` through the included GitHub Actions workflow. The workflow tests the same source commit before uploading the static application and deploying it. Pull requests run tests without deploying. In the repository's **Settings → Pages**, the publishing source is **GitHub Actions**.
+```powershell
+python -m pip install -r requirements-dev.txt
+python -m pytest -q
+```
 
-## Data and boundaries
+GitHub Actions runs the Python tests on pushes and pull requests. Streamlit Community Cloud uses `streamlit_app.py` from `main` with Python 3.12 and `requirements.txt`.
 
-All transactions, identity tokens, amounts, risk ratings, scores, and labels are synthetic. The application makes no calls to customer systems, live sanctions lists, language models, or external APIs. There is no server-side database or application analytics tracker.
+## Migration verification
 
-Settings and scenario snapshots use browser local storage. Storage belongs to each browser and website origin, so snapshots from another hosting address do not automatically transfer to this site.
+The Python conversion is checked against reference results captured from release commit `d3a5c364e9b49080bed39fa1d3e70db83e721a08`:
 
-The lab demonstrates analytical methods. Generated scores and pattern annotations do not execute an actual matching engine or candidate generator, and the results do not establish production screening effectiveness. “Positive” denotes invented ground truth, not a finding of a sanctions breach.
+- All case metrics at every threshold from 40 through 100.
+- 106 aggregate simulation parameter combinations.
+- The original deterministic dataset fingerprint and decision transitions.
+- A byte-identical export of all 50,000 records at thresholds 70 and 85, verified using SHA-256.
+
+Reference values are stored as JSON. Running the app or its tests requires Python only. The previous implementation remains recoverable in Git history; it is not part of the active Python application.
+
+## Synthetic-data boundaries
+
+All records, identity tokens, amounts, risk ratings, labels and scores are synthetic. The application does not query live sanctions lists or customer systems. A synthetic positive denotes invented ground truth, not a finding of a sanctions breach.
+
+Generated scores and pattern annotations do not run a matching engine or candidate generator. Case-analysis counts apply to the benchmark cohort; population-simulation counts are illustrative monthly estimates. These experiments do not establish production screening effectiveness.
+
+See [Methodology](docs/METHODOLOGY.md) and [Validation](docs/VALIDATION.md).

@@ -1,0 +1,9 @@
+[project]
+name = "fcc-analytics-lab"
+version = "3.0.0"
+description = "Python and Streamlit FCC screening analytics with synthetic data"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

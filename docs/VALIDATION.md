@@ -1,27 +1,24 @@
-# Validation scope
+# Python validation
 
-The repository includes **64 automated checks** using Node's built-in test runner. There are no third-party test dependencies.
+Run `python -m pytest -q` after installing `requirements-dev.txt`.
 
-```sh
-npm test
-```
+## Migration parity
 
-## Covered
+The JSON fixture was captured from the previous published release before conversion. Python is checked against:
 
-- Reference calibration, confusion counts, denominator definitions, review costs, and capacity calculations.
-- Exact count reconciliation across 500 deterministic population-simulation combinations.
-- Fixed benchmark version, seed, fingerprint, unique IDs, immutable labels, and synthetic identity consistency.
-- Inclusive score boundaries and threshold sweeps checked against direct row counts at every supported threshold.
-- Decision transition reconciliation when thresholds rise, fall, or are equal.
-- Shared channel/risk cohorts, explorer filters, score bands, search, sorting, and pagination.
-- Click-through KPIs and transitions, case explanations, reset controls, and independent storage for both modes.
-- CSV/JSON exports, complete filtered exports beyond the displayed page, provenance, and all-record exports.
-- Empty denominators, zero-alert candidates, invalid saved state, unavailable browser storage, and legacy simulation behavior.
+- Every case metric at all 61 supported thresholds, 40–100.
+- 106 aggregate scenarios, including baseline and 100 varied parameter combinations.
+- The same 50,000-record dataset, fixed truth labels and fingerprint.
+- Byte-identical full CSV output at baseline 70 and candidate 85: SHA-256 `064ae28e2bc582dd6e8e8605004fca9cadda893fc91bdb5819f197d5866f2db2`.
 
-## Limits
+The reference fixture contains data only. There is no JavaScript runtime or JavaScript test code in the Python application.
 
-Interaction checks exercise the actual JavaScript event handlers through a dependency-free DOM/event harness. This harness is not a browser engine and does not validate CSS rendering, native browser downloads, or every browser's storage policy. Model checks establish consistency with the stated synthetic assumptions; they do not establish that those assumptions describe a real screening engine.
+## Model checks
 
-## Publishing checks
+Tests cover inclusive score boundaries, empty denominators, deterministic generation, unique IDs, unchanged ground truth, channel/risk cohorts, outcome/transition reconciliation, below-threshold bands, complete CSV exports, review costs, capacity, invalid settings, and 500 additional population combinations.
 
-The GitHub Pages workflow runs the test job on each push and pull request. Deployment from `main` depends on the test job passing for that commit. It publishes only the static files in `dist/`.
+## Streamlit interface checks
+
+`streamlit.testing.v1.AppTest` exercises the real Streamlit script and widgets. Checks cover threshold recalculation, KPI inspection, transition filters, case explanations, empty searches, cohort filters, score bands, resets, scenario limits, load/remove actions, session isolation, mode-switch persistence and zero-alert candidates.
+
+AppTest is a framework-level application test, not a pixel rendering or browser compatibility test. The tests demonstrate consistency with the stated synthetic assumptions and do not validate a production screening engine.

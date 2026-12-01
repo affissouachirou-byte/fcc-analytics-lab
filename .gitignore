@@ -1,9 +1,8 @@
-node_modules/
-coverage/
-.DS_Store
-Thumbs.db
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
 .env
 .env.*
-.openai/
-.sites-*/
+.streamlit/secrets.toml
 *.log
