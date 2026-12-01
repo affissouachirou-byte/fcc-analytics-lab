@@ -1,0 +1,2 @@
+# Classify the application's Python source explicitly for GitHub Linguist.
+*.py linguist-language=Python
