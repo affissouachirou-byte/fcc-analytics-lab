@@ -2,6 +2,8 @@
 
 An interactive **Python, Streamlit and Pandas** application for screening-analysis practice. Application logic, data generation, calculations, exports, and tests are written in Python.
 
+**[Open the Python FCC Analytics Lab](https://fcc-analytics-lab-achirou.streamlit.app/)**
+
 ## Run the lab
 
 Use Python 3.12. In PowerShell, from this repository:
@@ -43,7 +45,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest -q
 ```
 
-GitHub Actions runs the Python tests on pushes and pull requests. Streamlit Community Cloud uses `streamlit_app.py` from `main` with Python 3.12 and `requirements.txt`.
+All **217 Python checks** pass locally. GitHub Actions runs the tests on pushes and pull requests. Streamlit Community Cloud uses `streamlit_app.py` from `main` with Python 3.12 and `requirements.txt`.
 
 ## Migration verification
 

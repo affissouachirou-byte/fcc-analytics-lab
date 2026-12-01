@@ -22,3 +22,7 @@ Tests cover inclusive score boundaries, empty denominators, deterministic genera
 `streamlit.testing.v1.AppTest` exercises the real Streamlit script and widgets. Checks cover threshold recalculation, KPI inspection, transition filters, case explanations, empty searches, cohort filters, score bands, resets, scenario limits, load/remove actions, session isolation, mode-switch persistence and zero-alert candidates.
 
 AppTest is a framework-level application test, not a pixel rendering or browser compatibility test. The tests demonstrate consistency with the stated synthetic assumptions and do not validate a production screening engine.
+
+## Verified deployment
+
+The Python application was deployed on Streamlit Community Cloud using Python 3.12. All 217 Python tests passed locally. Live browser checks confirmed the expected initial metrics, the 34-record newly-missed-positive drill-down, zero alerts and undefined precision at candidate threshold 100, and the population simulator's initial 20,000 alerts. The app was returned to its default case-analysis view.
