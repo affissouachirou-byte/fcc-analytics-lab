@@ -1,0 +1,8 @@
+{
+  "name": "fcc-analytics-lab",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Synthetic FCC screening analytics, case exploration, and threshold comparisons",
+  "engines": { "node": ">=24" },
+  "scripts": { "test": "node --test tests/*.test.cjs" }
+}
